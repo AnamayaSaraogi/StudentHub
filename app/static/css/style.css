@@ -1,0 +1,26 @@
+
+body {
+    background-color: #f5f7fb;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    padding: 15px 0;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+.form-card {
+    max-width: 600px;
+}
+
+.table th {
+    white-space: nowrap;
+}
+
+.btn {
+    border-radius: 6px;
+}

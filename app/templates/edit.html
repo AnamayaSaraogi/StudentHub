@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Student - StudentHub{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm mx-auto form-card">
+    <div class="card-body">
+
+        <h3 class="mb-4">Update Student Details</h3>
+
+        <form method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Student Name</label>
+                <input type="text" name="name" class="form-control"
+                       value="{{ student.name }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input type="email" name="email" class="form-control"
+                       value="{{ student.email }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Course</label>
+                <input type="text" name="course" class="form-control"
+                       value="{{ student.course }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Academic Year</label>
+                <select name="year" class="form-select" required>
+                    {% for year in range(1, 7) %}
+                        <option value="{{ year }}"
+                            {% if student.year == year %}selected{% endif %}>
+                            Year {{ year }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Save Changes
+            </button>
+
+            <a href="/" class="btn btn-secondary">Cancel</a>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}
